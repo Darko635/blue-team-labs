@@ -47,7 +47,11 @@ Using a wordlist of common credentials (*passwords.txt*), Hydra executed paralle
 ```
 hydra -l darko -P passwords.txt ssh://192.168.241.128 -t 4
 ```
+![Hydra Attack Simulation](images/01-hydra-attack.png)
+
 ### Host-Based Detection Findings
+
+![Journalctl SSH Log Spike](images/02-journalctl-logs.png)
 
 Reviewing journalctl -u ssh revealed a rapid burst of authentication failures originating from *192.168.241.129* within seconds.
 
@@ -77,6 +81,7 @@ After restarting fail2ban and re-running the Hydra attack from Kali, Fail2Ban de
 ```
 sudo fail2ban-client status sshd
 ```
+![Fail2Ban Active Ban](images/03-fail2ban-ban.png)
 
 ## 5. Key Takeaways & Remediation Hardening
 
